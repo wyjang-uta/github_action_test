@@ -1,0 +1,21 @@
+name: C Build and Test CI
+
+on:
+  pull_request:
+    branches: [ "main" ]  # main 브랜치로 들어오는 PR에 대해 실행
+
+jobs:
+  build:
+    runs-on: ubuntu-latest  # 최신 우분투 환경에서 실행
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4  # 리포지토리 코드를 가상 환경으로 가져옴
+
+    - name: Install dependencies
+      run: sudo apt-get update && sudo apt-get install -y gcc make
+
+    - name: Run Build and Test
+      run: |
+        chmod +x test.sh
+        ./test.sh
